@@ -1,0 +1,97 @@
+ALGORITHME SommeElementsDistincts
+VAR
+    A : ARRAY[0..3] OF INTEGER := [3,1,7,9]
+    B : ARRAY[0..4] OF INTEGER := [2,4,1,9,3]
+    somme : INTEGER := 0
+    i, j : INTEGER
+    present : BOOLEAN
+DEBUT
+    // Parcourir A pour vérifier les éléments non présents dans B
+    POUR i DE 0 A 3 FAIRE
+        present := FAUX
+        POUR j DE 0 A 4 FAIRE
+            SI A[i] = B[j] ALORS
+                present := VRAI
+                SORTIR // élément trouvé
+            FIN_SI
+        FIN_POUR
+        SI present = FAUX ALORS
+            somme := somme + A[i]
+        FIN_SI
+    FIN_POUR
+
+    // Parcourir B pour vérifier les éléments non présents dans A
+    POUR i DE 0 A 4 FAIRE
+        present := FAUX
+        POUR j DE 0 A 3 FAIRE
+            SI B[i] = A[j] ALORS
+                present := VRAI
+                SORTIR
+            FIN_SI
+        FIN_POUR
+        SI present = FAUX ALORS
+            somme := somme + B[i]
+        FIN_SI
+    FIN_POUR
+
+    ECRIRE "Somme des éléments distincts : ", somme
+FIN
+
+ALGORITHME ProduitEnPoints
+VAR
+    v1, v2 : ARRAY[0..2] OF REEL  // vecteurs de taille 3
+    ps : REEL
+
+PROCEDURE dot_product(VAR v1, v2 : ARRAY[0..2] OF REEL; OUT ps : REEL)
+VAR
+    i : INTEGER
+DEBUT
+    ps := 0
+    POUR i DE 0 A 2 FAIRE
+        ps := ps + v1[i] * v2[i]
+    FIN_POUR
+FIN_PROCEDURE
+
+DEBUT
+    // Exemple de vecteurs
+    v1 := [1, 2, 3]
+    v2 := [3, -6, 3]
+
+    // Calcul du produit scalaire
+    dot_product(v1, v2, ps)
+
+    // Vérification de l'orthogonalité
+    SI ps = 0 ALORS
+        ECRIRE "Les vecteurs sont orthogonaux"
+    SINON
+        ECRIRE "Les vecteurs ne sont pas orthogonaux"
+    FIN_SI
+FIN
+
+FONCTION dot_product(v1, v2 : ARRAY[0..2] OF REEL) : REEL
+VAR
+    i : INTEGER
+    somme : REEL := 0
+DEBUT
+    POUR i DE 0 A 2 FAIRE
+        somme := somme + v1[i] * v2[i]
+    FIN_POUR
+    RETOURNER somme
+FIN_FONCTION
+
+ALGORITHME TestOrthogonalite
+VAR
+    v1, v2 : ARRAY[0..2] OF REEL
+    ps : REEL
+DEBUT
+    v1 := [1, 2, 3]
+    v2 := [3, -6, 3]
+
+    ps := dot_product(v1, v2)
+
+    SI ps = 0 ALORS
+        ECRIRE "Orthogonaux"
+    SINON
+        ECRIRE "Non orthogonaux"
+    FIN_SI
+FIN
